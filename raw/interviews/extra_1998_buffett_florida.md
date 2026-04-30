@@ -4,7 +4,7 @@
 
 I would like to say a few words primarily and then the highlight for me will be getting your questions. I want to talk about what is on your mind.
 
-Your Future
+## Your Future
 
 I would like to talk for just a minute to the students about your future when you leave here. Because you will learn a tremendous amount about investments, you all have the ability to do well; you all have the IQ to do well. You all have the energy and initiative to do well or you wouldn't be here. Most of you will succeed in meeting your aspirations.
 
@@ -304,4 +304,4 @@ Most of you will not want to put your ball back to get 100. So what you are sayi
 
 Then the way to do it is to play out the game and do something you enjoy all your life and be associated with people you like. I only work with people I like. If I could make $100 million dollars with a guy who causes my stomach to churn, I would say no, because in a way that is very much like marrying for money, which is probably not a very good idea in any circumstances, but if you are already rich, it is crazy. I am not going to marry for money. I would really do almost exactly what I have done except I wouldn't have bought the US Air.
 
-Thank you.
+## Thank you.
