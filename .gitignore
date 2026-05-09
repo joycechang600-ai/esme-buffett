@@ -1,2 +1,5 @@
 .worktrees/
 巴菲特数据/
+node_modules/
+package-lock.json
+code/web/.env
