@@ -1,0 +1,30 @@
+:root {
+  --sidebar-bg:#191D2B; --sidebar-border:#272C3E; --sidebar-text:#D1D5E4;
+  --sidebar-text-secondary:#6C7293; --sidebar-hover:#21263A;
+  --sidebar-active-bg:rgba(86,141,229,0.14); --sidebar-active:#568DE5;
+  --sidebar-width:250px;
+  --bg-primary:#FAFAFA; --bg-secondary:#F2F2F4; --bg-tertiary:#FFFFFF;
+  --text-primary:#1A1A1A; --text-secondary:#6B6B6B; --text-tertiary:#9B9B9B;
+  --accent:#3B7DD8; --accent-hover:#2B62AD; --accent-light:rgba(59,125,216,0.07);
+  --gold:#C5961B; --gold-light:rgba(197,150,27,0.08);
+  --color-concept:#3B7DD8; --color-company:#47956A; --color-person:#C5961B;
+  --color-interview:#7E5FAD; --color-letter:#C2604A;
+  --border:#DCDCDC; --border-light:#EAEAEA;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.08); --shadow-md:0 4px 12px rgba(0,0,0,0.10);
+  --shadow-lg:0 8px 24px rgba(0,0,0,0.12);
+  --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-pill:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#E8E6E1;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB",sans-serif;color:var(--text-primary);font-size:15px;line-height:1.6;}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-0.02em;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+*{transition:all 0.2s ease;}
+.card{background:var(--bg-tertiary);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);border:1px solid var(--border-light);}
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:2px 10px;border-radius:var(--radius-pill);font-size:12px;font-weight:600;}
+.badge-concept{background:rgba(59,125,216,0.12);color:var(--color-concept);}
+.badge-company{background:rgba(71,149,106,0.12);color:var(--color-company);}
+.badge-person{background:rgba(197,150,27,0.12);color:var(--color-person);}
+.badge-interview{background:rgba(126,95,173,0.12);color:var(--color-interview);}
+.badge-letter{background:rgba(194,96,74,0.12);color:var(--color-letter);}
+.hero{background:linear-gradient(135deg,#191D2B 0%,#1E2438 50%,#252D45 100%);color:white;padding:32px;border-radius:var(--radius-lg);margin-bottom:24px;}
