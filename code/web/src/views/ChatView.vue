@@ -3,6 +3,7 @@ import { ref, nextTick } from 'vue'
 import MarkdownIt from 'markdown-it'
 
 const md = new MarkdownIt()
+const API_BASE = import.meta.env.VITE_API_BASE || ''
 const authenticated = ref(false)
 const password = ref('')
 const pwError = ref('')
@@ -12,7 +13,7 @@ const loading = ref(false)
 const messagesEl = ref(null)
 
 async function checkPassword() {
-  const res = await fetch('/api/chat', {
+  const res = await fetch(`${API_BASE}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ password: password.value, message: '__auth_check__' })
@@ -33,7 +34,7 @@ async function sendMessage() {
   scrollToBottom()
 
   try {
-    const res = await fetch('/api/chat', {
+    const res = await fetch(`${API_BASE}/api/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: password.value, message: text })

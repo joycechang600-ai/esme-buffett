@@ -8,7 +8,9 @@ import Anthropic from '@anthropic-ai/sdk'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
-app.use(cors())
+app.use(cors({
+  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*'
+}))
 app.use(express.json())
 
 const client = new Anthropic({
@@ -114,7 +116,16 @@ const SYSTEM_PROMPT = `你是沃伦·巴菲特本人。请用巴菲特的口吻�
 以下是相关知识库内容供参考：
 {context}`
 
-app.post('/api/chat', async (req, res) => {
+app.post('/api/chat', (req, res) => {
+  handleChat(req, res).catch(e => {
+    console.error('Unhandled chat error:', e)
+    if (!res.headersSent) {
+      res.status(500).json({ error: e.message })
+    }
+  })
+})
+
+async function handleChat(req, res) {
   const { password, message } = req.body
 
   if (ACCESS_PASSWORD && password !== ACCESS_PASSWORD) {
@@ -125,19 +136,20 @@ app.post('/api/chat', async (req, res) => {
     return res.json({ ok: true })
   }
 
-  const pages = retrieve(message)
-  const context = pages.map(p => {
-    const content = readPageContent(p)
-    return `### ${p.title}\n${content}`
-  }).join('\n\n---\n\n')
-
-  const systemPrompt = SYSTEM_PROMPT.replace('{context}', context)
-
   res.setHeader('Content-Type', 'text/event-stream')
   res.setHeader('Cache-Control', 'no-cache')
   res.setHeader('Connection', 'keep-alive')
+  res.flushHeaders()
 
   try {
+    const pages = retrieve(message)
+    const context = pages.map(p => {
+      const content = readPageContent(p)
+      return `### ${p.title}\n${content}`
+    }).join('\n\n---\n\n')
+
+    const systemPrompt = SYSTEM_PROMPT.replace('{context}', context)
+
     const stream = client.messages.stream({
       model: MODEL,
       max_tokens: 1500,
@@ -154,10 +166,11 @@ app.post('/api/chat', async (req, res) => {
     const sources = pages.map(p => p.title)
     res.write(`data: ${JSON.stringify({ done: true, sources })}\n\n`)
   } catch (e) {
+    console.error('Chat error:', e.message)
     res.write(`data: ${JSON.stringify({ text: '抱歉，出现了错误：' + e.message })}\n\n`)
     res.write(`data: ${JSON.stringify({ done: true, sources: [] })}\n\n`)
   }
   res.end()
-})
+}
 
 app.listen(3001, () => console.log('Server running on :3001'))
