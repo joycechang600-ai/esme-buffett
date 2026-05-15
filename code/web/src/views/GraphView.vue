@@ -94,11 +94,13 @@ function drawGraph(nodes, edges) {
     .attr('dy', d => radius(d) + 11)
     .style('pointer-events', 'none').style('font-weight', '500')
 
+  const outerCategories = new Set(['letters', 'interviews'])
   simulation = d3.forceSimulation(nodes)
     .force('link', d3.forceLink(edges).id(d => d.id).distance(50))
     .force('charge', d3.forceManyBody().strength(-120))
     .force('center', d3.forceCenter(W/2, H/2))
     .force('collision', d3.forceCollide(d => radius(d) + 4))
+    .force('radial', d3.forceRadial(d => outerCategories.has(d.category) ? Math.min(W, H) * 0.42 : 0, W/2, H/2).strength(d => outerCategories.has(d.category) ? 0.15 : 0))
     .on('tick', () => {
       link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y)
           .attr('x2',d=>d.target.x).attr('y2',d=>d.target.y)
@@ -119,12 +121,13 @@ function drawGraph(nodes, edges) {
       <p style="color:rgba(255,255,255,0.6);">{{stats.nodes}} 节点 · {{stats.edges}} 条连接</p>
     </div>
 
-    <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
-      <span v-for="(color,label) in {'概念':'#3B7DD8','公司':'#47956A','人物':'#C5961B','访谈':'#7E5FAD'}" :key="label"
+    <div style="display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+      <span v-for="(color,label) in {'概念':'#3B7DD8','公司':'#47956A','人物':'#C5961B','访谈':'#7E5FAD','股东信':'#C2604A'}" :key="label"
         style="display:flex;align-items:center;gap:6px;font-size:13px;">
         <span :style="{width:'10px',height:'10px',borderRadius:'50%',background:color,display:'inline-block'}"></span>
         {{label}}
       </span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.4);margin-left:8px;">滚轮缩放 · 拖拽移动 · 点击节点查看详情</span>
     </div>
 
     <div class="card" style="overflow:hidden;">
